@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Данило Тютюник — 11 клас | Сайт-візитка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-hover: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f5fb;
+      --muted: #9aa3b8;
+      --accent-1: #6366f1;
+      --accent-2: #ec4899;
+      --accent-3: #10b981;
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Декоративні градієнтні плями на фоні */
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-1 {
+      width: 420px;
+      height: 420px;
+      background: var(--accent-1);
+      top: -120px;
+      left: -100px;
+    }
+
+    .glow-2 {
+      width: 380px;
+      height: 380px;
+      background: var(--accent-2);
+      bottom: 10%;
+      right: -120px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Навігація */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-radius: 999px;
+      margin-bottom: 48px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      box-shadow: 0 0 14px var(--accent-2);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Герой-блок */
+    .hero {
+      padding: 28px 0 44px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #c7d2fe;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #818cf8 0%, #f472b6 50%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      border: none;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Секції */
+    section {
+      margin-top: 56px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Картки інтересів */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Виділений блок про найкращого кента */
+    .friend-banner {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(236, 72, 153, 0.14));
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .friend-banner h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .friend-banner p {
+      color: #e2e8f0;
+      font-size: 0.96rem;
+      max-width: 620px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Інструменти навчання та ШІ */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tool-tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 780px) {
+      nav {
+        display: none;
+      }
+      .grid-3,
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Данило Тютюник</span>
+      </div>
+      <nav>
+        <a href="#interests">Інтереси</a>
+        <a href="#friend">Найкращий кент</a>
+        <a href="#stack">Навчання та ШІ</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="badge">🎓 Учень 11 класу • Дисципліна, драйв і технології</div>
+        <h1>Привіт, я <span class="gradient-text">Данило Тютюник</span></h1>
+        <p>
+          Фінальний рік у школі на повних обертах: тренування з карате, смачна шаурма після насиченого дня,
+          вірна дружба та розумний підхід до навчання з Classroom, ChatGPT і Gemini.
+        </p>
+        <div class="actions">
+          <a href="#interests" class="btn btn-primary">Мої інтереси</a>
+          <a href="#stack" class="btn btn-secondary">Інструменти 11 класу</a>
+        </div>
+      </section>
+
+      <section id="interests">
+        <div class="section-head">
+          <h2>Що мене драйвить</h2>
+          <span class="section-sub">Головні пункти життя</span>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box">🥋</div>
+            <h3>Карате</h3>
+            <p>
+              Характер, витримка, концентрація та постійна робота над технікою й швидкістю на татамі.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">🌯</div>
+            <h3>Шаурма</h3>
+            <p>
+              Ідеальна нагорода після тренувань або довгого шкільного дня. Класика, яка завжди піднімає настрій.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">⚡</div>
+            <h3>11 клас на максимум</h3>
+            <p>
+              Баланс між підготовкою, реальними справами, спортом і хорошими моментами з друзями.
+            </p>
+          </article>
+        </div>
+
+        <div id="friend" class="friend-banner">
+          <div>
+            <h3>🤝 Найулюбленіший, найпрекрасніший кент — Осипов Єгор</h3>
+            <p>
+              Людина, з якою будь-який день стає в рази веселішим, а складні шкільні будні проходять легко та на позитиві.
+            </p>
+          </div>
+          <span class="pill">Топ-бро 11 класу ✨</span>
+        </div>
+      </section>
+
+      <section id="stack">
+        <div class="section-head">
+          <h2>Навчання та ШІ-помічники</h2>
+          <span class="section-sub">Мій робочий набір</span>
+        </div>
+
+        <div class="tools-grid">
+          <article class="card">
+            <div class="icon-box">📚</div>
+            <h3>Google Classroom</h3>
+            <p>
+              Усі завдання, дедлайни, матеріали уроків і контроль навчального процесу в одному місці.
+            </p>
+            <span class="tool-tag">Організація навчання</span>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">🤖</div>
+            <h3>ChatGPT</h3>
+            <p>
+              Швидкий мозковий штурм, пояснення складних тем простими словами, ідеї та структура для текстів.
+            </p>
+            <span class="tool-tag">Ідеї та пояснення</span>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">✨</div>
+            <h3>Gemini</h3>
+            <p>
+              Зручний помічник для пошуку інформації, аналізу матеріалів та щоденних задач.
+            </p>
+            <span class="tool-tag">Швидкий аналіз</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Данило Тютюник • 11 клас</span>
+      <span>Карате • Шаурма • Осипов Єгор • Classroom • ChatGPT • Gemini</span>
+    </footer>
+  </div>
+</body>
+</html>
